@@ -1,0 +1,13 @@
+Application (Node.js/Express)
+[2025-10-23T08:14:11.912Z] ERROR app: Unhandled exception in request id=7f2a3c route=GET /api/users code=ECONNREFUSED
+Error: connect ECONNREFUSED 127.0.0.1:5432
+Nginx
+2025/10/23 08:15:03 [emerg] 877#877: bind() to 0.0.0.0:80 failed (98: Address already in use)
+Systemd service start failure
+Oct 23 08:16:22 ubuntu systemd: nginx.service: Start request repeated too quickly.
+Oct 23 08:16:22 ubuntu systemd: nginx.service: Failed with result 'exit-code'.
+Docker daemon
+Oct 23 08:17:41 dockerd: time="2025-10-23T08:17:41.512Z" level=error msg="Handler for POST /v1.45/containers/create returned error: Conflict. The container name \"/web\" is
+
+SSH authentication
+Oct 23 08:18:09 sshd: Failed password for invalid user deploy from 192.0.2.42 port 53122 ssh2

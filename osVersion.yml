@@ -1,0 +1,33 @@
+---
+- name: Checking os version
+  hosts: all
+  become: true
+  gather_facts: true
+
+
+  tasks:
+    - name: Checking os version
+      debug:
+        msg: "This os is {{ ansible_distribution }}"
+
+    - name: Installing multiple packages to ubuntu
+      apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: true
+      with_items:
+        - git
+        - nodejs
+        - apache2
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Installing multiple packages to fedora
+      dnf:
+        name: "{{ item }}"
+        state: present
+        update_cache: true
+      with_items:
+        - git
+        - nodejs
+      when: ansible_distribution == "Fedora"
+    

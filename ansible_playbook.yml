@@ -1,0 +1,26 @@
+---
+- name: Install NGINX
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Install node
+      apt:
+        name: nodejs
+        state: present
+
+    - name: Install Systemctl
+      apt:
+        name: systemctl
+        state: present
+
+    # - name: Ensure nginx is running and enabled
+    #   service:
+    #     name: nginx
+    #     state: started
+    #     enabled: true

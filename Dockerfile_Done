@@ -1,0 +1,44 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Base packages: SSH server, Python 3, sudo, and certificates
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+      openssh-server \
+      ca-certificates \
+      sudo \
+      python3 \
+      python3-pip \
+      python3-venv \
+      python3-apt && \
+    rm -rf /var/lib/apt/lists/* && \
+    mkdir -p /var/run/sshd
+
+# Ensure 'python' resolves to Python 3 (some tools still invoke /usr/bin/python)
+RUN ln -sf /usr/bin/python3 /usr/bin/python
+
+# Create a non-root user `dev` and prepare SSH directory
+RUN useradd -ms /bin/bash dev && \
+    mkdir -p /home/dev/.ssh && \
+    chown -R dev:dev /home/dev/.ssh && \
+    chmod 700 /home/dev/.ssh
+
+# Grant passwordless sudo to `dev`
+RUN usermod -aG sudo dev && \
+    echo 'dev ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/90-dev && \
+    chmod 440 /etc/sudoers.d/90-dev
+
+# Harden SSH: key-only auth, disable root login and passwords
+RUN sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication no/' /etc/ssh/sshd_config && \
+    sed -i 's/^#\?PermitRootLogin .*/PermitRootLogin no/' /etc/ssh/sshd_config && \
+    sed -i 's/^#\?ChallengeResponseAuthentication .*/ChallengeResponseAuthentication no/' /etc/ssh/sshd_config && \
+    sed -i 's/^#\?UsePAM .*/UsePAM yes/' /etc/ssh/sshd_config && \
+    sed -i 's/^#\?PubkeyAuthentication .*/PubkeyAuthentication yes/' /etc/ssh/sshd_config
+
+# Optional: copy a public key at build time (uncomment and provide file)
+COPY id_ed25519.pub /home/dev/.ssh/authorized_keys
+RUN chown dev:dev /home/dev/.ssh/authorized_keys && chmod 600 /home/dev/.ssh/authorized_keys
+
+EXPOSE 22
+CMD ["/usr/sbin/sshd","-D","-e"]
