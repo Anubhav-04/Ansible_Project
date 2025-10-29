@@ -1,0 +1,28 @@
+---
+- name: Install packages
+  hosts: fedora1
+  become: true
+
+  tasks:
+  - name: update APT packages
+    dnf:
+      update_cache: true
+
+  - name: Install nginx
+    dnf:
+      name: nginx
+      state: present
+
+  - name: Copy html files to default location
+    copy: 
+      src: index.html
+      dest: /var/www/html/index.html
+  
+  - name: Start NGINX
+    service:
+      name: nginx
+      state: started
+      enabled: yes
+      
+
+  

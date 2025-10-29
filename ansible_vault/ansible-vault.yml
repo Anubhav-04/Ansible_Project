@@ -1,0 +1,15 @@
+---
+- name: Copying secret dbpassword to remote machine
+  hosts: fedora1
+  become: yes
+  vars:
+    app_name: devops
+  
+  vars_files:
+    - "secretFile.yml"
+
+  tasks:
+  - name: Copying secretDB password 
+    copy:
+      content: "{{db_password}}"
+      dest: /etc/{{app_name}}_dbpassword.txt

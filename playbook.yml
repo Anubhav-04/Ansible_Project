@@ -1,0 +1,31 @@
+---
+- name: Install packages
+  hosts: ubuntu1,ubuntu2
+  become: true
+
+  tasks:
+  - name: update APT packages
+    apt:
+      update_cache: true
+
+  - name: Install Github and curl
+    apt:
+      name:
+        - git
+        - curl
+
+  - name: Check git versions
+    command: "git --version"
+    register: git_version
+  
+  - name: Check curl versions
+    command: "curl --version"
+    register: curl_version
+
+  - name: Show git version
+    debug:
+      msg: "Github version {{ git_version.stdout }}"
+  
+  - name: Show curl version
+    debug:
+      msg: "Curl version {{ curl_version.stdout }}"
