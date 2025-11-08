@@ -1,0 +1,46 @@
+---
+- name: Install Node and run app
+  hosts: fedora
+  become: true
+  gather_facts: false
+
+  tasks:
+  - name: Install packages
+    dnf:
+      name:
+        - git
+        - nodejs
+        - npm
+      state: present
+
+  - name: Clone application
+    git:
+      repo: "https://github.com/sonam-niit/nodedockerapp.git"
+      dest: /opt/my-node-app
+
+  - name: Install Dependencies
+    npm: 
+      path: /opt/my-node-app
+      production: yes
+
+  - name: Start application
+    shell: "nohup node /opt/my-node-app/index.js &"
+    args:
+      chdir: /opt/my-node-app
+  
+  - name: Ensure firewalld is installed
+    yum:
+      name: firewalld
+      state: present
+
+  - name: enable firewalld
+    service:
+      name: firewalld
+      state: started
+      enabled: yes
+  - name: Open HTTP port 3000
+    firewalld:
+      port: 3000/tcp
+      permanent: yes
+      state: enabled
+      immediate: yes

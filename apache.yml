@@ -1,0 +1,19 @@
+---
+- name: Install NGINX
+  hosts: fedora
+  become: true
+  gather_facts: false
+
+  tasks:
+  - name: Install apache
+    dnf:
+      name: httpd
+      state: present
+    
+  - name: Start Apache sever
+    shell: "httpd -DFOREGROUND -C 'ServerName localhost'"
+
+  - name: Deploy Simple index.html
+    copy:
+      src: index.html
+      dest: /var/www/html/index.html
