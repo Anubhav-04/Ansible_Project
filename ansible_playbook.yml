@@ -1,6 +1,6 @@
 ---
 - name: Install NGINX
-  hosts: web
+  hosts: gcpCompute
   become: true
   gather_facts: false
   tasks:
@@ -8,19 +8,15 @@
       apt:
         name: nginx
         state: present
+        update_cache: yes
 
-    - name: Install node
-      apt:
-        name: nodejs
-        state: present
+    - name: Ensure nginx is running and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: true
 
-    - name: Install Systemctl
-      apt:
-        name: systemctl
-        state: present
-
-    # - name: Ensure nginx is running and enabled
-    #   service:
-    #     name: nginx
-    #     state: started
-    #     enabled: true
+    - name: Copy html files to default location
+      copy: 
+        src: index.html
+        dest: /var/www/html/index.html

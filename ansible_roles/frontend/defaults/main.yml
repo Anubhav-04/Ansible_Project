@@ -1,0 +1,6 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for frontend
+
+apache_title: "Welcome to My Website"
+apache_message: "Deploying this using ansible role"

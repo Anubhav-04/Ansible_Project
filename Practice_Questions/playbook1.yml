@@ -1,0 +1,48 @@
+# Simple Playbook
+
+# use ping command to check connectivity
+# install some set packages: git, curl,nginx
+# start service
+# copy file
+# create user (use user module)
+# create directory /opt/devops set permissions owner,group & others
+
+# ansible all -i hosts.yml -m ping
+
+---
+- name: Playbook1 practice
+  hosts: ubuntu
+  gather_facts: yes
+  become: true
+
+  tasks:
+    - name: ping to host
+      ping:
+      
+    - name: Installing packages
+      apt:
+        name:
+          - git
+          - curl
+          - nginx
+        state: present
+        update_cache: true
+    - name: Start nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: copy file
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+
+    - name: create user
+      shell: "useradd devops"
+
+    - name: create directory and assigning permissions
+      shell: "mkdir -p /opt/devops && chown -R devops:devops /opt/devops"
+      become: true
+
+

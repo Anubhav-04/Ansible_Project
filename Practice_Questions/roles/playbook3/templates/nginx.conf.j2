@@ -1,0 +1,15 @@
+# nginx.conf.j2
+
+upstream backend {
+{% for server in upstream_servers %}
+    server {{ server }};
+{% endfor %}
+}
+
+server {
+    listen 80;
+
+    location / {
+        proxy_pass http://backend;
+    }
+}

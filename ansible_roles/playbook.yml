@@ -1,0 +1,5 @@
+---
+- hosts: fedora
+  become: true
+  roles:
+    - frontend

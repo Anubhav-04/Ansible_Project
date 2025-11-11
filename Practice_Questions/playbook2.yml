@@ -1,0 +1,32 @@
+# Use Variables in Playbook
+
+# create playbook which install any web server
+# use variables
+# using vars (package name declare as variables)
+
+---
+- name: Install webserver
+  hosts: ubuntu
+  become: true
+  gather_facts: false
+
+  vars:
+    package: nginx
+
+  tasks:
+    - name: Installing webserver 
+      apt:
+        name: "{{ package }}"
+        state: present
+        update_cache: true
+
+    - name: copy file
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+
+    - name: Start webserver
+      service:
+        name: "{{ package }}"
+        state: started
+        enabled: true

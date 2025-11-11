@@ -1,0 +1,33 @@
+# @format
+
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for playbook1
+
+- name: ping to host
+  ping:
+- name: Installing packages
+  apt:
+    name:
+      - git
+      - curl
+      - nginx
+    state: present
+    update_cache: true
+- name: Start nginx service
+  service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: copy file
+  copy:
+    src: files/index.html
+    dest: /var/www/html/index.html
+
+- name: create user
+  shell: "useradd devops"
+
+- name: create directory and assigning permissions
+  shell: "mkdir -p /opt/devops && chown -R devops:devops /opt/devops"
+  become: true

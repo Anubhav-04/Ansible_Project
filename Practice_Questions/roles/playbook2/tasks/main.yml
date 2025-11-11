@@ -1,0 +1,19 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for playbook2
+- name: Installing webserver 
+  apt:
+    name: "{{ package }}"
+    state: present
+    update_cache: true
+
+- name: copy file
+  copy:
+    src: files/index.html
+    dest: /var/www/html/index.html
+
+- name: Start webserver
+  service:
+    name: "{{ package }}"
+    state: started
+    enabled: true

@@ -1,0 +1,34 @@
+# Use Templates:
+
+# create one jinja template
+# to load list
+# iterate data and print
+# use it as template for nginx or http server
+# also use handler
+
+- name: Configure Nginx with upstream servers
+  hosts: ubuntu
+  become: true
+  vars:
+    upstream_servers:
+      - 10.0.0.1
+      - 10.0.0.2
+      - 10.0.0.3
+
+  tasks:
+    - name: Deploy Nginx configuration
+      template:
+        src: nginx.conf.j2
+        dest: /etc/nginx/conf.d/upstream.conf
+      notify: Reload nginx
+
+    - name: Show servers
+      debug:
+        msg: "Upstream server {{ item }}"
+      loop: "{{ upstream_servers }}"
+
+  handlers:
+    - name: Reload nginx
+      service:
+        name: nginx
+        state: reloaded

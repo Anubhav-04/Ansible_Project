@@ -1,12 +1,12 @@
 ---
 - name: Install Node and run app
-  hosts: fedora
+  hosts: gcpCompute
   become: true
   gather_facts: false
 
   tasks:
   - name: Install packages
-    dnf:
+    apt:
       name:
         - git
         - nodejs
@@ -29,7 +29,7 @@
       chdir: /opt/my-node-app
   
   - name: Ensure firewalld is installed
-    yum:
+    apt:
       name: firewalld
       state: present
 

@@ -1,0 +1,9 @@
+---
+- name: Running all playbook simultaneously
+  hosts: ubuntu
+  gather_facts: false
+  become: true
+  roles:
+    - playbook1
+    - playbook2
+    - playbook3

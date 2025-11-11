@@ -1,0 +1,17 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for frontend
+
+- name: Install apache
+  dnf:
+    name: httpd
+    state: present
+    
+- name: restart apache
+  shell: "httpd -DFOREGROUND -C 'ServerName localhost'"
+
+- name: Copy Custom index.html
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+  

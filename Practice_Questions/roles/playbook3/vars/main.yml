@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# vars file for playbook3
+upstream_servers:
+  - 10.0.0.1
+  - 10.0.0.2
+  - 10.0.0.3

@@ -1,0 +1,5 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/db
+DB_USER: myappuser
+DB_PASS: myapppassword
